@@ -296,7 +296,7 @@ test("server exits with code 1 and friendly guidance on port conflict when MYON_
     });
 
     assert.equal(res.status, 1, `Expected exit 1, got ${res.status}\nstderr:\n${res.stderr}`);
-    assert.match(res.stderr, new RegExp(`Port ${blocker.port}`));
+    assert.match(res.stderr, new RegExp(`Ports? ${blocker.port}\\b`));
     assert.match(res.stderr, /myon --port /);
     assert.match(res.stderr, /myon --auto-port/);
     assert.doesNotMatch(res.stderr, /at Server\.setupListenHandle/);
