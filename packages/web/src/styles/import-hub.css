@@ -1,0 +1,226 @@
+dialog.modal.import-hub-modal {
+  width: min(680px, calc(100vw - 24px));
+  max-width: 680px;
+  max-height: 84vh;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+dialog.import-hub-modal[open],
+.ih-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+
+.ih-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 14px;
+}
+
+.ih-head h2 {
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+
+.ih-head p,
+.import-hub-modal .dropzone p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.ih-head .icon-btn { font-size: 18px; }
+
+.ih-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 20px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.ih-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 11px 12px;
+  background: var(--surface-soft);
+  color: var(--copy);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  text-align: left;
+  line-height: 1.45;
+  transition: background var(--dur-micro), border-color var(--dur-micro);
+}
+
+.ih-tab:hover { background: var(--surface-subtle); }
+
+.ih-tab[aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ih-tab-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ih-tab-rec {
+  padding: 1px 6px;
+  border-radius: var(--r-pill);
+  background: var(--live-bg);
+  color: var(--live);
+  font-size: 10.5px;
+  font-weight: 540;
+}
+
+.ih-tab-sub {
+  text-wrap: balance;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.ih-panel,
+.ih-panel .modal-body {
+  min-height: 0;
+}
+
+.ih-panel .modal-body {
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.ih-panel .modal-body > *,
+.ih-panel .modal-foot {
+  flex-shrink: 0;
+}
+
+.ih-panel .modal-foot { flex-wrap: wrap; }
+.ih-panel .btn:disabled { opacity: 0.52; cursor: default; }
+
+.ih-add,
+.ih-path,
+.ih-pickers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ih-add .input,
+.ih-path .input,
+.ih-panel .field,
+.ih-fields {
+  min-width: 0;
+}
+
+.ih-add .input,
+.ih-path .input { flex: 1; }
+
+.ih-root-list h3 {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--muted);
+}
+
+.ih-root-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+}
+
+.ih-root-item + .ih-root-item { border-top: 1px solid var(--line-soft); }
+
+.ih-root-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ih-root-info strong,
+.ih-root-info .mono {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ih-root-info strong { font-size: 13px; font-weight: 580; }
+.ih-root-info .mono { color: var(--muted); font-size: 11.5px; }
+
+.ih-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  border-radius: var(--r-md);
+  text-align: center;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.ih-panel .dropzone {
+  padding: 16px;
+  gap: 4px;
+}
+
+.ih-panel .dropzone strong { font-weight: 580; }
+
+.ih-pickers {
+  margin-top: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ih-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 0;
+}
+
+.ih-panel .ih-more {
+  padding-left: 2px;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  min-height: 27px;
+}
+
+.ih-options { padding: 10px 3px 4px; }
+
+@media (max-width: 600px) {
+  .ih-head,
+  .ih-tabs,
+  .ih-panel .modal-body,
+  .ih-panel .modal-foot { padding-inline: 14px; }
+
+  .ih-head { padding-block: 12px 10px; }
+  .ih-tabs { grid-template-columns: 1fr; gap: 6px; padding-bottom: 10px; }
+  .ih-tab { padding: 7px 10px; gap: 2px; }
+  .ih-panel .modal-body { padding-block: 12px; }
+  .ih-panel .modal-foot { padding-block: 10px; }
+  .ih-add { flex-wrap: wrap; }
+  .ih-add .input { flex-basis: 100%; }
+  .ih-root-item { flex-wrap: wrap; }
+  .ih-root-info { flex-basis: 100%; }
+}
+
+@media (max-height: 500px) {
+  .ih-head, .ih-panel .modal-foot { padding-block: 6px; }
+  .ih-tabs { grid-template-columns: 1fr 1fr; padding-bottom: 6px; }
+  .ih-tab { gap: 2px; padding: 5px 8px; }
+  .ih-head p, .ih-tab-sub { line-height: 1.25; }
+}

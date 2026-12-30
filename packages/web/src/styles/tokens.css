@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Myon v2 — Design & Motion Language
+   Apple-grade restraint: quiet porcelain daylight, deep obsidian night,
+   one unified spring-based motion grammar across every state change.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, "Cascadia Mono", monospace;
+
+  /* Unified Motion Grammar (One Language Across Entire Product) */
+  --spring-snappy: cubic-bezier(0.22, 1, 0.36, 1); /* Micro-feedback, press, gliding pill */
+  --spring-fluid:  cubic-bezier(0.16, 1, 0.3, 1);  /* Spatial zoom, view enter, viewport resize */
+  --spring-settle: cubic-bezier(0.32, 0.72, 0, 1); /* Apple sheet/drawer slide & settle */
+
+  --dur-micro:  130ms; /* Press, icon morph, hover response */
+  --dur-fast:   200ms; /* Gliding pill, badge fade, popover */
+  --dur-medium: 280ms; /* Accordion, crossfade, modal */
+  --dur-spatial: 340ms; /* Stage zoom, drawer sheet, canvas resize */
+
+  /* Porcelain Daylight Palette — Whisper-quiet layers */
+  --canvas:         #f7f8fa;
+  --rail:           #f2f3f6;
+  --surface:        #ffffff;
+  --surface-subtle: #eff1f5;
+  --surface-soft:   #f6f7fa;
+  --surface-hover:  rgba(22, 26, 36, 0.048);
+  --surface-press:  rgba(22, 26, 36, 0.085);
+  --glass:          rgba(255, 255, 255, 0.78);
+  --glass-strong:   rgba(252, 252, 254, 0.90);
+
+  /* Ink Hierarchy */
+  --ink:   #15181e;
+  --copy:  #353a45;
+  --muted: #6c7280;
+  --faint: #9aa0ae;
+
+  /* Hairlines */
+  --line:        rgba(21, 24, 30, 0.085);
+  --line-strong: rgba(21, 24, 30, 0.15);
+  --line-soft:   rgba(21, 24, 30, 0.05);
+
+  /* Restrained Architectural Cobalt */
+  --accent:       #2a54c9;
+  --accent-hover: #2145ac;
+  --accent-fg:    #ffffff;
+  --accent-soft:  rgba(42, 84, 201, 0.085);
+
+  /* Calibrated Status Accents (Used Sparingly — Signal, Never Noise) */
+  --live:        #168052;
+  --live-bg:     rgba(22, 128, 82, 0.10);
+  --live-ring:   rgba(22, 128, 82, 0.22);
+
+  --warn:        #b66316;
+  --warn-bg:     rgba(182, 99, 22, 0.10);
+  --warn-ring:   rgba(182, 99, 22, 0.24);
+
+  --danger:      #c23644;
+  --danger-bg:   rgba(194, 54, 68, 0.10);
+  --danger-ring: rgba(194, 54, 68, 0.26);
+
+  /* Quiet Series Color Dot Palette */
+  --track-blue:   #2a54c9;
+  --track-amber:  #c97a16;
+  --track-green:  #168052;
+  --track-purple: #6b48c4;
+  --track-rose:   #c23664;
+
+  /* Elevation — Soft, realistic ambient light */
+  --shadow-hair:   0 1px 2px rgba(16, 20, 32, 0.04);
+  --shadow-card:   0 1px 2px rgba(16, 20, 32, 0.04), 0 4px 12px rgba(16, 20, 32, 0.03);
+  --shadow-hover:  0 2px 6px rgba(16, 20, 32, 0.06), 0 12px 28px rgba(16, 20, 32, 0.07);
+  --shadow-float:
+    0 18px 44px rgba(16, 20, 32, 0.14),
+    0 3px 10px rgba(16, 20, 32, 0.06),
+    0 0 0 1px rgba(21, 24, 30, 0.075);
+  --shadow-sheet:
+    -16px 0 48px rgba(16, 20, 32, 0.11),
+    -1px 0 0 rgba(21, 24, 30, 0.07);
+
+  /* Spatial Metrics */
+  --rail-w:   224px;
+  --topbar-h: 46px;
+  --r-sm:     8px;
+  --r-md:     12px;
+  --r-lg:     16px;
+  --r-pill:   999px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas:         #111317;
+  --rail:           #15181e;
+  --surface:        #1b1e25;
+  --surface-subtle: #232732;
+  --surface-soft:   #1e212a;
+  --surface-hover:  rgba(255, 255, 255, 0.065);
+  --surface-press:  rgba(255, 255, 255, 0.11);
+  --glass:          rgba(25, 28, 36, 0.78);
+  --glass-strong:   rgba(27, 30, 38, 0.90);
+
+  --ink:   #f0f2f6;
+  --copy:  #ccd1dc;
+  --muted: #8a91a0;
+  --faint: #5b6170;
+
+  --line:        rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.155);
+  --line-soft:   rgba(255, 255, 255, 0.048);
+
+  --accent:       #82aaff;
+  --accent-hover: #9abaff;
+  --accent-fg:    #0e1422;
+  --accent-soft:  rgba(130, 170, 255, 0.14);
+
+  --live:        #4ad395;
+  --live-bg:     rgba(74, 211, 149, 0.14);
+  --live-ring:   rgba(74, 211, 149, 0.28);
+
+  --warn:        #e8a85e;
+  --warn-bg:     rgba(232, 168, 94, 0.14);
+  --warn-ring:   rgba(232, 168, 94, 0.28);
+
+  --danger:      #f27782;
+  --danger-bg:   rgba(242, 119, 130, 0.15);
+  --danger-ring: rgba(242, 119, 130, 0.30);
+
+  --track-blue:   #7aa2f7;
+  --track-amber:  #e8a85e;
+  --track-green:  #4ad395;
+  --track-purple: #a78bfa;
+  --track-rose:   #f0759a;
+
+  --shadow-hair:  0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-card:  0 2px 10px rgba(0, 0, 0, 0.24);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-float:
+    0 22px 56px rgba(0, 0, 0, 0.56),
+    0 4px 12px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.10);
+  --shadow-sheet:
+    -20px 0 58px rgba(0, 0, 0, 0.56),
+    -1px 0 0 rgba(255, 255, 255, 0.08);
+}

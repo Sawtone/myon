@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="myon-bg" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#1d2029"/>
+      <stop offset="100%" stop-color="#0e1015"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#myon-bg)"/>
+  <rect x="1.75" y="1.75" width="124.5" height="124.5" rx="26.25" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="1.5"/>
+  <path d="M23 90 C23 44 35 28 48 28 C61 28 63 72 72 72" fill="none" stroke="#f8f9fc" stroke-width="14.5" stroke-linecap="round"/>
+  <path d="M62 86 C68 57 76 42 86.5 42 C96 42 101 56 102 70" fill="none" stroke="rgba(248,249,252,0.52)" stroke-width="14.5" stroke-linecap="round"/>
+  <circle cx="101.5" cy="90" r="8.4" fill="#d5dbe8"/>
+</svg>

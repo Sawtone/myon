@@ -1,0 +1,15 @@
+{
+  "name": "Myon — HTML 馆藏与本地服务控制塔",
+  "short_name": "Myon",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#f7f8fa",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

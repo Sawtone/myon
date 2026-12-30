@@ -1,0 +1,75 @@
+{
+  "name": "myon-dev",
+  "version": "0.1.0",
+  "description": "Local-first UI exploration workbench and development service control tower for the AI coding era.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sawtone/myon.git"
+  },
+  "homepage": "https://github.com/sawtone/myon#readme",
+  "bugs": {
+    "url": "https://github.com/sawtone/myon/issues"
+  },
+  "keywords": [
+    "myon",
+    "prototype",
+    "html",
+    "ui-workbench",
+    "dev-server",
+    "port-radar",
+    "local-first",
+    "ai-coding",
+    "agent-skill",
+    "design-tools",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "myon": "./bin/myon.mjs"
+  },
+  "files": [
+    "bin/",
+    "packages/shared/package.json",
+    "packages/shared/dist/",
+    "!packages/shared/dist/**/*.tsbuildinfo",
+    "packages/server/package.json",
+    "packages/server/dist/",
+    "!packages/server/dist/**/*.test.*",
+    "!packages/server/dist/**/*.tsbuildinfo",
+    "packages/web/dist/",
+    ".agents/skills/myon/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "!**/*.tsbuildinfo",
+    "!**/.DS_Store"
+  ],
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm --workspace @myon/server run dev\" \"npm --workspace @myon/web run dev\"",
+    "build": "npm --workspace @myon/shared run build && npm --workspace @myon/server run build && npm --workspace @myon/web run build",
+    "start": "node packages/server/dist/index.js",
+    "typecheck": "npm --workspace @myon/shared run build && npm --workspace @myon/server run typecheck && npm --workspace @myon/web run typecheck",
+    "test": "npm --workspace @myon/server run test",
+    "install-skill": "node bin/install-skill.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "hono": "^4.6.15",
+    "zod": "^3.24.1"
+  },
+  "optionalDependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
