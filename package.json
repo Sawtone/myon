@@ -5,11 +5,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sawtone/myon.git"
+    "url": "git+https://github.com/Sawtone/myon.git"
   },
-  "homepage": "https://github.com/sawtone/myon#readme",
+  "homepage": "https://github.com/Sawtone/myon#readme",
   "bugs": {
-    "url": "https://github.com/sawtone/myon/issues"
+    "url": "https://github.com/Sawtone/myon/issues"
   },
   "keywords": [
     "myon",

@@ -489,7 +489,7 @@ export async function freezeRoute(vault: string, route: Artifact, executablePath
     let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
     let timeout: NodeJS.Timeout | undefined;
     try {
-      browser = await chromium.launch({ executablePath, headless: true, timeout: 15_000 });
+      browser = await chromium.launch({ executablePath, headless: true, timeout: 30_000 });
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       const { html, states } = await Promise.race([
         render(page, route, errors.TimeoutError),
